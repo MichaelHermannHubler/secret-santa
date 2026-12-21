@@ -442,7 +442,15 @@ def generate_assignments_web():
     if not session.get('admin_authenticated'):
         return jsonify({'success': False, 'message': _('Not authenticated. Please log in first.')}), 401
 
-    success, result = generate_assignments()
+    # The body is optional: no body means the default draw (several rings allowed).
+    data = request.get_json(silent=True)
+    if data is None:
+        data = {}
+    if not isinstance(data, dict):
+        return jsonify({'success': False, 'message': _('Invalid request')}), 400
+    single_ring = data.get('single_ring') is True
+
+    success, result = generate_assignments(single_ring=single_ring)
     if not success:
         return jsonify({'success': False, 'message': result}), 400
 
@@ -564,8 +572,57 @@ def send_assignment_emails(recipients=None, only_unsent=False):
         })
     return results
 
-def generate_assignments():
-    """Generate random Secret Santa assignments"""
+# Upper bound on search steps when looking for a single ring. Finding one with
+# exclusions is a Hamiltonian cycle search, which can blow up on unlucky inputs;
+# the budget keeps a request from hanging. Normal groups need far fewer steps.
+SINGLE_RING_STEP_LIMIT = 200_000
+
+def find_single_ring(candidates, participant_count, step_limit=SINGLE_RING_STEP_LIMIT):
+    """Find one cycle through every participant (giver -> giftee).
+
+    ``candidates`` maps each giver index to its allowed giftee indices, in the
+    order to try them. Returns ``(order, exhausted)``: ``order`` is the list of
+    indices along the ring (each one gifts to the next, the last to the first)
+    or None. ``exhausted`` is True when the whole search space was covered, so
+    no ring exists; False with no order means the step limit was hit.
+    """
+    start = random.randrange(participant_count)
+    path = [start]
+    visited = {start}
+    # One iterator per path entry over the candidates still to try from it.
+    options = [iter(candidates[start])]
+    steps = 0
+    while options:
+        steps += 1
+        if steps > step_limit:
+            return None, False
+        current = path[-1]
+        if len(path) == participant_count:
+            if start in candidates[current]:
+                return path, True
+            # Ring cannot close here: backtrack.
+            options.pop()
+            visited.discard(path.pop())
+            continue
+        next_index = next(
+            (index for index in options[-1] if index not in visited), None
+        )
+        if next_index is None:
+            options.pop()
+            visited.discard(path.pop())
+            continue
+        path.append(next_index)
+        visited.add(next_index)
+        options.append(iter(candidates[next_index]))
+    return None, True
+
+def generate_assignments(single_ring=False):
+    """Generate random Secret Santa assignments.
+
+    By default the result may consist of several separate cycles (A->B->A,
+    C->D->E->C). With ``single_ring`` everyone forms one chain that loops back
+    to the first giver.
+    """
     participants = load_participants()
     
     if len(participants) < 2:
@@ -594,6 +651,23 @@ def generate_assignments():
                     recipient['email'] not in excluded_emails[participant['email']])
         ]
         random.shuffle(candidates[giver_index])
+
+    if single_ring:
+        ring, exhausted = find_single_ring(candidates, len(participants))
+        if ring is None:
+            if exhausted:
+                return False, _('No single ring is possible with the current exclusions. Remove some exclusions or allow several rings.')
+            return False, _('Could not find a single ring in time. Try again, remove some exclusions, or allow several rings.')
+        now = datetime.now().isoformat()
+        assignments = {
+            participants[giver_index]['email']: {
+                'giftee_email': participants[ring[(position + 1) % len(ring)]]['email'],
+                'assigned_at': now
+            }
+            for position, giver_index in enumerate(ring)
+        }
+        save_assignments(assignments)
+        return True, assignments
 
     giver_order = list(range(len(participants)))
     random.shuffle(giver_order)

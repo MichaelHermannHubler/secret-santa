@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: secret-santa VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-15 20:57+0100\n"
+"POT-Creation-Date: 2026-12-21 16:25+0100\n"
 "PO-Revision-Date: 2026-11-15 20:39+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en_DE\n"
@@ -79,6 +79,9 @@ msgstr "Look your Zuteilung"
 
 msgid "Click here to view your Secret Santa assignment"
 msgstr "Klick here for see who you must beschenk"
+
+msgid "Could not find a single ring in time. Try again, remove some exclusions, or allow several rings."
+msgstr "Found no einzigen Ring in the Zeit. Try it nochmal, make some Ausschlüsse away or allow more Ringe."
 
 msgid "Could not load preferences."
 msgstr "The Einstellungen could not be loaded, schade."
@@ -242,6 +245,9 @@ msgstr "Nobody with this E-Mail is angemeldet"
 msgid "No participants registered yet."
 msgstr "Still nobody is angemeldet."
 
+msgid "No single ring is possible with the current exclusions. Remove some exclusions or allow several rings."
+msgstr "With this Ausschlüsse is no single Ring possible. Make some Ausschlüsse away or allow more Ringe."
+
 msgid "No valid assignments are possible with the current exclusions. Remove some exclusions and try again."
 msgstr "With this Ausschlüsse no Auslosung is possible. Make some Ausschlüsse away and try it again."
 
@@ -335,6 +341,9 @@ msgstr "Send to all who have still no Bescheid"
 msgid "Sending emails..."
 msgstr "E-Mails are flying out..."
 
+msgid "Single ring: everyone is linked in one chain that loops back to the start"
+msgstr "Only one Ring: all hang togehter in one Kette who comes back to the Anfang"
+
 msgid "Status"
 msgstr "Statussss"
 
@@ -383,6 +392,9 @@ msgstr "Achtung, Warning:"
 
 msgid "Wishes can still change, so check the website for the latest version."
 msgstr "The Wünsche can still change, so look on the Website for the actual Version."
+
+msgid "Without this option the draw can form several separate rings, for example two people who gift each other."
+msgstr "Without this Option the Auslosung can make more seperate Ringe, for example two Leute who beschenk each other."
 
 msgid "You are gifting to:"
 msgstr "You become a Geschenk for:"

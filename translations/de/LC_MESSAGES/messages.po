@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: secret-santa VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-15 20:57+0100\n"
+"POT-Creation-Date: 2026-12-21 16:25+0100\n"
 "PO-Revision-Date: 2026-11-15 20:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -79,6 +79,9 @@ msgstr "Deine Zuteilung ansehen"
 
 msgid "Click here to view your Secret Santa assignment"
 msgstr "Hier klicken, um zu sehen, wen du beschenkst"
+
+msgid "Could not find a single ring in time. Try again, remove some exclusions, or allow several rings."
+msgstr "In der verfügbaren Zeit wurde kein einzelner Ring gefunden. Versuche es erneut, entferne einige Ausschlüsse oder erlaube mehrere Ringe."
 
 msgid "Could not load preferences."
 msgstr "Einstellungen konnten nicht geladen werden."
@@ -242,6 +245,9 @@ msgstr "Für diese E-Mail-Adresse ist niemand registriert"
 msgid "No participants registered yet."
 msgstr "Noch niemand angemeldet."
 
+msgid "No single ring is possible with the current exclusions. Remove some exclusions or allow several rings."
+msgstr "Mit den aktuellen Ausschlüssen ist kein einzelner Ring möglich. Entferne einige Ausschlüsse oder erlaube mehrere Ringe."
+
 msgid "No valid assignments are possible with the current exclusions. Remove some exclusions and try again."
 msgstr "Mit den aktuellen Ausschlüssen ist keine gültige Auslosung möglich. Entferne einige Ausschlüsse und versuche es erneut."
 
@@ -335,6 +341,9 @@ msgstr "An alle noch nicht Benachrichtigten senden"
 msgid "Sending emails..."
 msgstr "E-Mails werden gesendet …"
 
+msgid "Single ring: everyone is linked in one chain that loops back to the start"
+msgstr "Ein einziger Ring: Alle sind in einer Kette verbunden, die wieder zum Anfang zurückführt"
+
 msgid "Status"
 msgstr "Status"
 
@@ -383,6 +392,9 @@ msgstr "Achtung:"
 
 msgid "Wishes can still change, so check the website for the latest version."
 msgstr "Die Wünsche können sich noch ändern – den aktuellen Stand findest du auf der Website."
+
+msgid "Without this option the draw can form several separate rings, for example two people who gift each other."
+msgstr "Ohne diese Option kann die Auslosung mehrere getrennte Ringe bilden, zum Beispiel zwei Personen, die sich gegenseitig beschenken."
 
 msgid "You are gifting to:"
 msgstr "Du beschenkst:"

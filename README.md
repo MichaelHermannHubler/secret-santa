@@ -9,7 +9,7 @@ A Docker-based web application for organizing Secret Santa gift exchanges.
 ## Features
 
 - **Web Registration**: Participants can register their name and email through a simple web interface
-- **Random Assignment**: Generate random Secret Santa assignments via web interface or CLI command
+- **Random Assignment**: Generate random Secret Santa assignments via web interface or CLI command. By default the draw may form several separate rings (e.g. two people gifting each other); tick "Single ring" (or pass `--single-ring`) to link everyone in one chain
 - **Gift Wishes**: Participants can list things they like and things they would rather not get. Their Secret Santa sees these on the website and in the assignment email
 - **Assignment Exclusions**: Participants can set one-way exclusions during registration or update them from the assignment page
 - **Participant Management**: Admins can remove registered participants; existing assignments are cleared and must be generated again
@@ -67,8 +67,9 @@ Once all participants have registered, draw the pairs and then send the emails. 
 
 1. Click on "Admin Panel - Generate Assignments" link on the homepage
 2. Enter the admin password (default: `admin123`)
-3. Click "Generate Assignments". No emails are sent yet
-4. In "Send Emails", click "Send to everyone not yet notified"
+3. Optionally tick "Single ring" so everyone forms one chain instead of several separate rings
+4. Click "Generate Assignments". No emails are sent yet
+5. In "Send Emails", click "Send to everyone not yet notified"
 
 The participant list shows each person's email status (sent, failed or not sent yet) with a button to send or resend to that person only. "Send to everyone not yet notified" retries just the ones that failed; "Resend to everyone" sends again to all.
 
@@ -80,6 +81,9 @@ docker exec <container-id> python assign.py --password admin123
 
 # Draw the pairs only
 docker exec <container-id> python assign.py --password admin123 --skip-email
+
+# Draw one single ring through everyone (combine with --skip-email as needed)
+docker exec <container-id> python assign.py --password admin123 --single-ring --skip-email
 
 # Send emails for the existing pairs (no new draw)
 docker exec <container-id> python assign.py --password admin123 --send-only
@@ -136,7 +140,7 @@ secret-santa/
 - `GET /language/<code>` - Switch the interface language (`en`, `de`, `nl`, `en_DE`)
 - `GET /admin` - Admin panel for generating assignments
 - `POST /admin/participants/remove` - Remove a participant and clear assignments (requires admin authentication)
-- `POST /generate-assignments` - Generate assignments without sending emails (requires admin authentication)
+- `POST /generate-assignments` - Generate assignments without sending emails. Optional JSON `{"single_ring": true}` links everyone in one ring (requires admin authentication)
 - `POST /admin/emails/send` - Send assignment emails: JSON `{}` for everyone, `{"only_unsent": true}` for those not yet notified, or `{"email": "..."}` for one person (requires admin authentication)
 
 ## Data Storage

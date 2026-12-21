@@ -1,15 +1,14 @@
-# Translations template for secret-santa.
+# Translations template for PROJECT.
 # Copyright (C) 2026 ORGANIZATION
-# This file is distributed under the same license as the secret-santa
-# project.
+# This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: secret-santa VERSION\n"
+"Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-15 20:57+0100\n"
+"POT-Creation-Date: 2026-12-21 16:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -81,6 +80,11 @@ msgid "Check Your Assignment"
 msgstr ""
 
 msgid "Click here to view your Secret Santa assignment"
+msgstr ""
+
+msgid ""
+"Could not find a single ring in time. Try again, remove some exclusions, "
+"or allow several rings."
 msgstr ""
 
 msgid "Could not load preferences."
@@ -248,6 +252,11 @@ msgid "No participants registered yet."
 msgstr ""
 
 msgid ""
+"No single ring is possible with the current exclusions. Remove some "
+"exclusions or allow several rings."
+msgstr ""
+
+msgid ""
 "No valid assignments are possible with the current exclusions. Remove "
 "some exclusions and try again."
 msgstr ""
@@ -345,6 +354,9 @@ msgstr ""
 msgid "Sending emails..."
 msgstr ""
 
+msgid "Single ring: everyone is linked in one chain that loops back to the start"
+msgstr ""
+
 msgid "Status"
 msgstr ""
 
@@ -394,6 +406,11 @@ msgid "Warning:"
 msgstr ""
 
 msgid "Wishes can still change, so check the website for the latest version."
+msgstr ""
+
+msgid ""
+"Without this option the draw can form several separate rings, for example"
+" two people who gift each other."
 msgstr ""
 
 msgid "You are gifting to:"

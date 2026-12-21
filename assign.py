@@ -5,6 +5,7 @@ CLI script to generate Secret Santa assignments and send the emails.
 Usage:
   python assign.py -p PASSWORD                    # generate, then email everyone
   python assign.py -p PASSWORD --skip-email       # generate only
+  python assign.py -p PASSWORD --single-ring      # everyone in one ring, no separate cycles
   python assign.py -p PASSWORD --send-only        # (re)send emails to everyone, no new draw
   python assign.py -p PASSWORD --send-only --unsent-only   # only people not yet notified
   python assign.py -p PASSWORD --send-only --to EMAIL      # one person only
@@ -46,6 +47,8 @@ def main():
     parser = argparse.ArgumentParser(description='Generate Secret Santa assignments and send the emails')
     parser.add_argument('--password', '-p', help='Admin password', required=True)
     parser.add_argument('--skip-email', action='store_true', help='Generate assignments without sending emails')
+    parser.add_argument('--single-ring', action='store_true',
+                        help='Link everyone in one ring instead of allowing several separate rings')
     parser.add_argument('--send-only', action='store_true',
                         help='Do not generate; (re)send emails for the existing assignments')
     parser.add_argument('--to', metavar='EMAIL', help='With --send-only: email only this participant')
@@ -57,6 +60,8 @@ def main():
         parser.error('--to and --unsent-only require --send-only')
     if args.send_only and args.skip_email:
         parser.error('--send-only and --skip-email cannot be combined')
+    if args.send_only and args.single_ring:
+        parser.error('--send-only and --single-ring cannot be combined')
 
     config = load_config()
 
@@ -79,7 +84,7 @@ def main():
 
     # Generate assignments
     print("🎲 Generating Secret Santa assignments...")
-    success, result = generate_assignments()
+    success, result = generate_assignments(single_ring=args.single_ring)
 
     if not success:
         print(f"❌ Error: {result}")
