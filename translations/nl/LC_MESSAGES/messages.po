@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: secret-santa VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-15 20:57+0100\n"
+"POT-Creation-Date: 2026-12-21 16:25+0100\n"
 "PO-Revision-Date: 2026-11-15 20:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -79,6 +79,9 @@ msgstr "Bekijk je lootje"
 
 msgid "Click here to view your Secret Santa assignment"
 msgstr "Klik hier om te zien wie je hebt getrokken"
+
+msgid "Could not find a single ring in time. Try again, remove some exclusions, or allow several rings."
+msgstr "Er is niet op tijd één enkele ring gevonden. Probeer het opnieuw, verwijder een paar uitsluitingen of sta meerdere ringen toe."
 
 msgid "Could not load preferences."
 msgstr "Voorkeuren konden niet worden geladen."
@@ -242,6 +245,9 @@ msgstr "Geen deelnemer gevonden met dit e-mailadres"
 msgid "No participants registered yet."
 msgstr "Er zijn nog geen deelnemers aangemeld."
 
+msgid "No single ring is possible with the current exclusions. Remove some exclusions or allow several rings."
+msgstr "Met de huidige uitsluitingen is één enkele ring niet mogelijk. Verwijder een paar uitsluitingen of sta meerdere ringen toe."
+
 msgid "No valid assignments are possible with the current exclusions. Remove some exclusions and try again."
 msgstr "Met de huidige uitsluitingen is geen geldige trekking mogelijk. Verwijder een paar uitsluitingen en probeer het opnieuw."
 
@@ -335,6 +341,9 @@ msgstr "Versturen naar iedereen die nog geen e-mail heeft"
 msgid "Sending emails..."
 msgstr "E-mails worden verstuurd…"
 
+msgid "Single ring: everyone is linked in one chain that loops back to the start"
+msgstr "Eén ring: iedereen zit in één keten die terugloopt naar het begin"
+
 msgid "Status"
 msgstr "Status"
 
@@ -383,6 +392,9 @@ msgstr "Let op:"
 
 msgid "Wishes can still change, so check the website for the latest version."
 msgstr "De wensen kunnen nog veranderen, dus kijk op de website voor de nieuwste versie."
+
+msgid "Without this option the draw can form several separate rings, for example two people who gift each other."
+msgstr "Zonder deze optie kan de trekking meerdere losse ringen vormen, bijvoorbeeld twee mensen die elkaar een cadeau geven."
 
 msgid "You are gifting to:"
 msgstr "Jij koopt een cadeau voor:"

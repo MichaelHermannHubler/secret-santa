@@ -10,7 +10,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Flask is 
 .venv/bin/python -m unittest discover -s tests                       # run tests (stdlib unittest, no pytest)
 FLASK_DEBUG=1 .venv/bin/python app.py                                # dev server on 127.0.0.1:5000 (writes to ./data)
 docker build -t secret-santa . && docker run -p 5000:5000 secret-santa  # production: gunicorn, 1 worker
-.venv/bin/python assign.py --password <admin> [--skip-email]         # CLI draw (+ email everyone unless --skip-email)
+.venv/bin/python assign.py --password <admin> [--skip-email] [--single-ring]  # CLI draw (+ email everyone unless --skip-email)
 .venv/bin/python assign.py --password <admin> --send-only [--unsent-only | --to EMAIL]  # CLI send without a new draw
 ```
 
@@ -19,7 +19,7 @@ docker build -t secret-santa . && docker run -p 5000:5000 secret-santa  # produc
 - `app.py`: everything else: routes, JSON persistence helpers, the assignment algorithm (`generate_assignments`) and SMTP (`send_email_notification`).
 - `assign.py`: CLI wrapper that imports from `app.py`. Importing `app` creates `data/` relative to the CWD.
 - `templates/`: `index.html` (registration), `my_assignment.html` (check assignment, edit preferences), `admin.html` (login, draw, email status, remove participants), plus the `_language_switcher.html` partial they all include. Each page has inline JS that calls the JSON endpoints. Styles are in `static/css/style.css`.
-- `tests/`: one file per feature (`test_assignment_exclusions`, `test_email_sending`, `test_gift_preferences`, `test_i18n`, `test_security`).
+- `tests/`: one file per feature (`test_assignment_exclusions`, `test_email_sending`, `test_gift_preferences`, `test_i18n`, `test_security`, `test_single_ring`).
 - `.github/workflows/docker-build.yml`: on every push to `main` or `master` (or a manual run) it runs the test suite on Python 3.11, then builds and pushes to Docker Hub. A failing test blocks the push.
 - `docker-compose.yml` mounts `./data` into `/app/data`.
 
@@ -35,7 +35,11 @@ The UI and the API refer to participants by their **list index** (`excluded_indi
 
 ## Assignment algorithm
 
-`generate_assignments` builds the candidates for each giver (excluding self and that giver's exclusions), shuffles them, then runs augmenting-path bipartite matching (Kuhn's algorithm). The result is a random valid derangement, or it fails with "No valid assignments…". It can produce several short cycles (A↔B), which is intended. The giver order is shuffled too. It returns `(True, assignments)` or `(False, translated_message)` and does not raise; it saves `assignments.json` itself, which drops any previous email status. Tests make it deterministic with `patch('app.random.shuffle', lambda v: None)`.
+`generate_assignments` builds the candidates for each giver (excluding self and that giver's exclusions), shuffles them, then runs augmenting-path bipartite matching (Kuhn's algorithm). The result is a random valid derangement, or it fails with "No valid assignments…". By default it can produce several short cycles (A↔B), which is intended. The giver order is shuffled too.
+
+With `single_ring=True` (admin checkbox, `{"single_ring": true}` on `/generate-assignments`, `assign.py --single-ring`), `find_single_ring` runs a randomized backtracking search for one Hamiltonian cycle through everyone, using the same shuffled candidates. It starts at a random participant chosen with `random.randrange`. Because that search can blow up with unlucky exclusions, it stops after `SINGLE_RING_STEP_LIMIT` steps. It then distinguishes "no single ring is possible" (whole search space covered) from "could not find one in time" (budget hit). The option is per draw and is not stored.
+
+Either way it returns `(True, assignments)` or `(False, translated_message)` and does not raise; it saves `assignments.json` itself, which drops any previous email status. Tests make the default draw deterministic with `patch('app.random.shuffle', lambda v: None)`; the single-ring start also needs `random.randrange` patched.
 
 ## Sending emails
 

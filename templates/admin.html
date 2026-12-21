@@ -45,6 +45,13 @@
             
             <p class="hint">{{ _('No emails are sent yet. You send them in the next step, when you are ready.') }}</p>
             <form id="generateForm" onsubmit="generateAssignments(event)">
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="singleRing" name="single_ring">
+                        {{ _('Single ring: everyone is linked in one chain that loops back to the start') }}
+                    </label>
+                    <p class="hint">{{ _('Without this option the draw can form several separate rings, for example two people who gift each other.') }}</p>
+                </div>
                 <button type="submit">{{ _('Generate Assignments') }}</button>
             </form>
             <div id="generateMessage" class="message"></div>
@@ -214,7 +221,11 @@
             messageDiv.className = 'message';
             messageDiv.style.display = 'block';
 
-            fetch('/generate-assignments', { method: 'POST' })
+            fetch('/generate-assignments', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ single_ring: document.getElementById('singleRing').checked })
+            })
             .then(response => response.json())
             .then(data => {
                 messageDiv.textContent = data.message;
